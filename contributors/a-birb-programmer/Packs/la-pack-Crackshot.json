@@ -2,7 +2,7 @@
   "type": "lancer-automations-pack",
   "version": 1,
   "name": "Crackshot",
-  "exportDate": "2026-09-23T21:59:30.442Z",
+  "exportDate": "2026-12-11T05:02:41.967Z",
   "itemReactions": {
     "t_crack_shot": {
       "itemType": "any",
@@ -12,7 +12,7 @@
           "triggers": [
             "onActivation"
           ],
-          "evaluate": "function (triggerType,triggerData,reactorToken,item,activationName,api) {\n    return \"Actor.\" + triggerData.item.parent.id == reactorToken.actor.system.pilot.id;\n}",
+          "evaluate": "return true;",
           "comments": "",
           "triggerDescription": "",
           "effectDescription": "",
@@ -33,9 +33,10 @@
           "activationCode": "async function (triggerType, triggerData, reactorToken, item, activationName, api) {\n    await api.applyEffectsToTokens({\n    tokens: [reactorToken],\n    effectNames: {\n        name: \"Stable Steady\",\n        icon: \"systems/lancer/assets/icons/white/accuracy.svg\",\n        isCustom: true\n    },\n    duration: {\n        label: \"start\",\n        turns: 0,\n        rounds: 0,\n        overrideTurnOriginId: reactorToken.id\n    }\n});\n    await api.applyEffectsToTokens({\n    tokens: [reactorToken],\n    effectNames: \"lancer.statusIconsNames.immobilized\",\n    duration: {\n        label: \"start\",\n        turns: 0,\n        rounds: 0,\n        overrideTurnOriginId: reactorToken.id\n    }\n});\n}",
           "onInit": "",
           "onMessage": "",
-          "triggerSelf": false,
-          "triggerOther": true,
+          "triggerSelf": true,
+          "triggerOther": false,
           "triggerTarget": false,
+          "triggerEnvironment": false,
           "outOfCombat": false,
           "dispositionFilter": null
         },
