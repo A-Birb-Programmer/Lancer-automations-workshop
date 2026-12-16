@@ -16,3 +16,4 @@ An aspiring programmer and a GM who has some time.
 | `Packs/la-pack-Sysop.json` | Sysop talent tree, note: the base Bolster needs to be replaced with the one from this pack. | partial | 4.3.9 |
 | `Packs/la-pack-Primrose.json` | Primrose from the sixth voice! (Cover from melee attacks hasn't been implemented yet.) | Sixth Voice lcp | no | 4.3.9
 | `Packs/la-pack-Tokugawa.json` | The Entire Tokugawa mech. | Base Lancer System | no | 4.12.0 |
+| `Packs/la-pack-Vanguard.json` | The first two ranks of vanguard completed. (Third is still in the works) | Base Lancer System | no | 4.12.0 |

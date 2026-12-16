@@ -1,0 +1,87 @@
+{
+  "type": "lancer-automations-pack",
+  "version": 1,
+  "name": "Vangaurd",
+  "exportDate": "2026-12-16T05:49:27.657Z",
+  "itemReactions": {
+    "t_vanguard": {
+      "itemType": "any",
+      "reactions": [
+        {
+          "reactionPath": "ranks[0]",
+          "triggers": [
+            "onInitAttack"
+          ],
+          "evaluate": "if ((triggerData.distanceToTrigger ?? Infinity) > 3)\n    return false;\nif (/\\bcqb\\b/i.test(api.getWeaponType(triggerData.weapon)))\n    return true;\nreturn false;",
+          "comments": "",
+          "triggerDescription": "",
+          "effectDescription": "",
+          "isReaction": false,
+          "actionType": "Automation",
+          "frequency": "Unlimited",
+          "reminderAudience": "",
+          "reminderLine": "",
+          "reminderButton": "",
+          "checkReaction": false,
+          "requireCanProvoke": false,
+          "checkUsage": false,
+          "autoActivate": true,
+          "awaitActivationCompletion": true,
+          "onlyOnSourceMatch": false,
+          "sceneReactor": "off",
+          "sceneId": "",
+          "activationType": "code",
+          "activationMode": "instead",
+          "activationMacro": "",
+          "activationCode": "triggerData.flowState.injectBonus({\n    name: activationName,\n    type: 'accuracy',\n    val: 1\n});",
+          "onInit": "",
+          "onMessage": "",
+          "triggerSelf": true,
+          "triggerOther": false,
+          "triggerTarget": false,
+          "triggerEnvironment": false,
+          "outOfCombat": false,
+          "dispositionFilter": null
+        },
+        {
+          "reactionPath": "ranks[1]",
+          "triggers": [
+            "onInitAttack"
+          ],
+          "evaluate": "if ((triggerData.distanceToTrigger ?? Infinity) > 3)\n    return false;\nif (/\\bcqb\\b/i.test(api.getWeaponType(triggerData.weapon)))\n    return true;\nreturn false;",
+          "comments": "",
+          "triggerDescription": "",
+          "effectDescription": "",
+          "isReaction": false,
+          "actionType": "Automation",
+          "frequency": "Unlimited",
+          "reminderAudience": "",
+          "reminderLine": "",
+          "reminderButton": "",
+          "checkReaction": false,
+          "requireCanProvoke": false,
+          "checkUsage": false,
+          "autoActivate": true,
+          "awaitActivationCompletion": true,
+          "onlyOnSourceMatch": false,
+          "sceneReactor": "off",
+          "sceneId": "",
+          "activationType": "code",
+          "activationMode": "instead",
+          "activationMacro": "",
+          "activationCode": "async function(triggerType, triggerData, reactorToken, item, activationName, api) {\n    triggerData.flowState.injectBonus({\n    name: \"See-Through Seeker\",\n    type: \"target_modifier\",\n    subtype: \"no_cover\"\n});\n}",
+          "onInit": "",
+          "onMessage": "",
+          "triggerSelf": true,
+          "triggerOther": false,
+          "triggerTarget": false,
+          "triggerEnvironment": false,
+          "outOfCombat": false,
+          "dispositionFilter": null
+        }
+      ]
+    }
+  },
+  "generalReactions": {},
+  "startupScripts": []
+}
