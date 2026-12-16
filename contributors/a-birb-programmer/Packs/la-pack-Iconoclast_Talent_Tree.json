@@ -1,24 +1,27 @@
 {
   "type": "lancer-automations-pack",
   "version": 1,
-  "name": "Iconoclast Talent Tree",
-  "exportDate": "2026-10-18T07:04:09.556Z",
+  "name": "Iconoclast",
+  "exportDate": "2026-12-16T00:36:38.341Z",
   "itemReactions": {
     "ms_iconoclast": {
       "itemType": "any",
       "reactions": [
         {
-          "reactionPath": "actions[0]",
+          "reactionPath": "",
           "triggers": [
             "onActivation"
           ],
           "evaluate": "return true;",
           "comments": "",
           "triggerDescription": "",
-          "effectDescription": "",
+          "effectDescription": "Your Mech gains the AI tag; however, this NHP doesn’t count towards the number of AIs you may have installed at once. You are unable to hand over control of your mech to the Unstable NHP as a Protocol, but it can enter cascade. <br />Your mech gains “Memetic Spark.”",
           "isReaction": false,
           "actionType": "Quick Action",
           "frequency": "Unlimited",
+          "reminderAudience": "",
+          "reminderLine": "",
+          "reminderButton": "",
           "checkReaction": false,
           "requireCanProvoke": false,
           "checkUsage": true,
@@ -30,14 +33,14 @@
           "activationType": "code",
           "activationMode": "instead",
           "activationMacro": "",
-          "activationCode": "async function (triggerType, triggerData, reactorToken, item, activationName, api) {\n    const isTranscending = api.findEffectOnToken(reactorToken, \"Transcending\")?.name == \"Transcending\";\n    const rangeD = 3 + isTranscending * 5;\n\n    function cleanText(html) {\n        const doc = new DOMParser().parseFromString(html, \"text/html\");\n        return (doc.body.textContent || \"\")\n            .replace(/’/g, \"'\")\n            .replace(/\\s+/g, \" \");\n    };\n\n    const nhps = reactorToken.actor.items.filter(ownedItem => {\n        const system = ownedItem.system;\n        if (!system || system.destroyed) return false;\n\n        const tags = system.tags ?? [];\n        const hasTag = id => tags.some(tag => tag.lid === id);\n\n        const text = cleanText(\n            `${system.description ?? \"\"} ${system.effect ?? \"\"}`\n        );\n\n        // Some items grant AI in their rules but lack the actual tag.\n        const grantsAI = hasTag(\"tg_ai\") || /\\b(?:gains?|grants?)\\b[^.!?;]*\\bAI tag\\b/i.test(text);\n\n        const cannotCascade = hasTag(\"tg_no_cascade\") || /\\b(?:cannot|can\\s+not|can't)\\s+(?:enter\\s+)?cascade\\b/i.test(text);\n\n        return grantsAI && !cannotCascade;\n    });\n\n    const damage = 1 + nhps.length + isTranscending * 4;\n\n    await api.executeDamageRoll(reactorToken, null, damage, \"energy\", \"MEMETIC SPARK\", {ap: true, targeting: {range: rangeD}});\n}",
+          "activationCode": "async function (triggerType, triggerData, reactorToken, item, activationName, api) {\n    const isTranscending = api.findEffectOnToken(reactorToken, \"Transcending\")?.name == \"Transcending\";\n    const rangeD = 3 + isTranscending * 5;\n\n\tfunction cleanText(html) {\n        const doc = new DOMParser().parseFromString(html, \"text/html\");\n        return (doc.body.textContent || \"\")\n            .replace(/’/g, \"'\")\n            .replace(/\\s+/g, \" \");\n    };\n\n    const nhps = reactorToken.actor.items.filter(ownedItem => {\n        const system = ownedItem.system;\n        if (!system || system.destroyed) return false;\n\n        const tags = system.tags ?? [];\n        const hasTag = id => tags.some(tag => tag.lid === id);\n\n        const text = cleanText(\n            `${system.description ?? \"\"} ${system.effect ?? \"\"}`\n        );\n\n        // Some items grant AI in their rules but lack the actual tag.\n        const grantsAI = hasTag(\"tg_ai\") || /\\b(?:gains?|grants?)\\b[^.!?;]*\\bAI tag\\b/i.test(text);\n\n        const cannotCascade = hasTag(\"tg_no_cascade\") || /\\b(?:cannot|can\\s+not|can't)\\s+(?:enter\\s+)?cascade\\b/i.test(text);\n\n        return grantsAI && !cannotCascade;\n    });\n\n    const damage = 1 + nhps.length + isTranscending * 4;\n\n\tconst roll = await api.executeDamageRoll(reactorToken, null, damage, \"energy\", \"MEMETIC SPARK\", {ap: true, targeting: {range: rangeD}});\n    const seq = api.actionFX.fxSequence();\n    if (seq) {\n        if (roll.completed) {\n            const target = roll.flow.state.data.targets[0].target;\n            console.log(target)\n\t\t\tawait seq\n            \t\t.sound().file(\"modules/lancer-automations/FX/audio/weaponFx/cone_energy.wav\").volume(api.actionFX.fxVolume())\n\t\t\t\t\t.delay(500)\n            \t\t.effect().file(\"jb2a.lightning_bolt.wide.blue\").atLocation(reactorToken).stretchTo(target)\n                    .play();\n        }    \n    }\n}",
           "onInit": "",
           "onMessage": "",
           "triggerSelf": true,
           "triggerOther": false,
           "triggerTarget": false,
           "triggerEnvironment": false,
-          "outOfCombat": false,
+          "outOfCombat": true,
           "dispositionFilter": null
         }
       ]
@@ -50,13 +53,16 @@
           "triggers": [
             "onActivation"
           ],
-          "evaluate": "function (triggerType,triggerData,reactorToken,item,activationName,api) {\n\n    return \"Actor.\" + triggerData.item.parent.id == reactorToken.actor.system.pilot.id;\n}",
+          "evaluate": "return true;",
           "comments": "",
           "triggerDescription": "",
           "effectDescription": "",
           "isReaction": false,
           "actionType": "Free Action",
           "frequency": "1/Round",
+          "reminderAudience": "",
+          "reminderLine": "",
+          "reminderButton": "",
           "checkReaction": false,
           "requireCanProvoke": false,
           "checkUsage": false,
